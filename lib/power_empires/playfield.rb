@@ -898,7 +898,7 @@ module GameRoomPowerEmpires
     def shuttle_activity(task)
       place=@grid.coordinate_label(task[1]%@seat.width,task[1]/@seat.width)
       case task[3].to_s
-      when 'out' then _('Resource shuttle: flying the crew to %{place}') % {place:place}
+      when 'out' then _('Resource shuttle: taking the crew to %{place}') % {place:place}
       when 'dig' then _('Resource shuttle: waiting for loads at %{place}') % {place:place}
       when 'home' then _('Resource shuttle: carrying loads to the store')
       else _('Resource shuttle: waiting for the crew at the store')

@@ -82,14 +82,17 @@ module GameRoomPowerEmpires
         # :busy only means this pass used its orders. A refusal means the
         # chart promised a route the world denies, e.g. through a closed gate.
         next if %i[ok busy].include?(@seat.order(:scout,[id],leg))
-        @scout_cooldown[goal]=turn.tick+240 unless goal==turn.home
-        @scouts[id]=nil
-        # Even the way home is closed. Give the place to another scout.
-        if @strategy>=15 && goal==turn.home
-          (@scout_rest||={})[id]=turn.tick+240
-          @scouts.delete(id)
-        end
+        refuse_scout(id,goal,turn)
       end
+    end
+
+    def refuse_scout(id,goal,turn)
+      @scouts[id]=nil
+      return @scout_cooldown[goal]=turn.tick+240 unless goal==turn.home
+      return if @strategy<15
+      # Even the way home is closed. Give the place to another scout.
+      (@scout_rest||={})[id]=turn.tick+240
+      @scouts.delete(id)
     end
 
     def scout_objective(unit,reach,choices)
