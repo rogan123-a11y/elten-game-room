@@ -711,7 +711,9 @@ module GameRoomPowerEmpires
             destination=@enemy.keys.any? { |s| !island.key?(s) && @chart.land?(s) && sky.key?(s) }
             destination&&=beatable_targets(army,island).any? { |s| !island.key?(s) && sky.key?(s) } if @strategy>=13
             next if !destination && @strategy>=13 && collect_stranded(ship,army,reserved,sky)
-            if @strategy>=15 && !destination
+            # A beatable enemy on this land is a destination as well: the
+            # aircraft sets troops down behind its walls.
+            if @strategy>=15 && !destination && beatable_targets(army,island).empty?
               explore_by_air(ship,sky,home)
               next
             end

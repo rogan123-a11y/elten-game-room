@@ -34551,6 +34551,10 @@ msgid "Select all idle workers"
 msgstr "Vybrat všechny volné dělníky"
 
 #: lib/power_empires/map_keys.rb:232
+msgid "Select all in this sector: infantry, archers, riders, catapults, dragons, spellcasters, vehicles"
+msgstr "Vyber všechny v sektoru: pěchota, lučištníci, jezdci, katapulty, draci, kouzelníci, vozidla"
+
+#: lib/power_empires/map_keys.rb:232
 msgid "Select all local units of the corresponding type"
 msgstr "Vyber všechny jednotky daného druhu v sektoru"
 
@@ -34660,6 +34664,10 @@ msgstr "Vybrat jednotku z celé mapy"
 #: lib/power_empires/map_keys.rb:209 lib/power_empires/playfield.rb:448 lib/power_empires/playfield.rb:532
 msgid "Select one unit here"
 msgstr "Vybrat jednu jednotku v tomto sektoru"
+
+#: lib/power_empires/map_keys.rb:231
+msgid "Select one unit: infantry, archer, rider, catapult, dragon, spellcaster, vehicle; Shift goes back"
+msgstr "Vyber jednu jednotku: pěchota, lučištník, jezdec, katapult, drak, kouzelník, vozidlo; Shift jde zpět"
 
 #: lib/power_empires/map_keys.rb:202
 msgid "Select one worker"

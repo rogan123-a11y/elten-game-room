@@ -34436,6 +34436,10 @@ msgid "Select all idle workers"
 msgstr "Seleccionar a todos los trabajadores desocupados"
 
 #: lib/power_empires/map_keys.rb:232
+msgid "Select all in this sector: infantry, archers, riders, catapults, dragons, spellcasters, vehicles"
+msgstr "Seleccionar todas las del sector: infantería, arqueros, jinetes, catapultas, dragones, unidades mágicas, vehículos"
+
+#: lib/power_empires/map_keys.rb:232
 msgid "Select all local units of the corresponding type"
 msgstr "Seleccionar todas las unidades del tipo correspondiente en el sector"
 
@@ -34545,6 +34549,10 @@ msgstr "Seleccionar una unidad en cualquier parte del mapa"
 #: lib/power_empires/map_keys.rb:209 lib/power_empires/playfield.rb:448 lib/power_empires/playfield.rb:532
 msgid "Select one unit here"
 msgstr "Seleccionar una unidad de este sector"
+
+#: lib/power_empires/map_keys.rb:231
+msgid "Select one unit: infantry, archer, rider, catapult, dragon, spellcaster, vehicle; Shift goes back"
+msgstr "Seleccionar una unidad: infantería, arquero, jinete, catapulta, dragón, unidad mágica, vehículo; Mayús retrocede"
 
 #: lib/power_empires/map_keys.rb:202
 msgid "Select one worker"
