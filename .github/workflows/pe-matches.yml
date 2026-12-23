@@ -1,0 +1,43 @@
+name: Power Empires matches
+on:
+  push:
+    branches: ['ci-matches/**']
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        strategy: [15]
+        game:
+          - js11 normal 40000 1 2
+          - js11 normal 40000 3 5
+          - js11 normal 40000 7 11
+          - js11 normal 40000 13 17
+          - js11 normal 40000 19 23
+          - js11 normal 40000 29 31
+          - js11 normal 40000 37 41
+          - js11 normal 40000 42 43
+          - qc3 normal 20000 1 2 3 4 7 19 23 31 42 71
+          - qc3 normal 20000 101 102 103 104 105 106 107 108 109 110
+          - qc3 normal 20000 111 112 113 114 115 116 117 118 119 120
+          - qc3 hard 24000 1 2 3 4 5 6
+          - jl5 normal 24000 1 2 3 7
+          - jl6 normal 24000 1 2 7 19
+          - jl7 normal 24000 1 2 7 19
+          - jl7 easy 24000 1 2 3 4 19
+          - kel6 normal 24000 7 19 23
+          - crossroads hard 24000 1 7 19
+          - highlands easy 24000 7 19
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
+      - run: |
+          set -- ${{ matrix.game }}
+          map=$1; level=$2; limit=$3; shift 3
+          ruby .github/pe_matches.rb $map $level ${{ matrix.strategy }} $limit "$@"
