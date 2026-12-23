@@ -28076,7 +28076,7 @@ msgstr "Na wodzie"
 
 #: lib/power_empires/playfield.rb:893
 msgid "On the way to unload at %{place}"
-msgstr "W drodze do rozładunku na polu %{place}"
+msgstr "W drodze na desant, pole %{place}"
 
 #: games/generated/rulebooks/biblios.rb:14
 msgid "On your Gift turn you distribute one more card than there are players: three, four or five. Reveal one card at a time to yourself and decide its destination before the next appears. Exactly one card must go into your own hand and one into the face-down Auction pile. All the others go face up into the public area."
@@ -37153,7 +37153,7 @@ msgstr "Przerwij dołączanie wieży"
 
 #: lib/power_empires/playfield.rb:1397
 msgid "Stop automatic recruitment"
-msgstr "Zatrzymaj ciągłą rekrutację"
+msgstr "Zatrzymaj stałą rekrutację"
 
 #: lib/power_empires/playfield.rb:535
 msgid "Stop following"

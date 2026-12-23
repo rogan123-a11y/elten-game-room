@@ -16065,7 +16065,7 @@ msgstr ""
 
 #: lib/power_empires/playfield.rb:1403
 msgid "Deliver and return %{place}"
-msgstr "Transportar y regresar de %{place}"
+msgstr "Llevar a %{place} y regresar"
 
 #: lib/power_empires/playfield.rb:893
 msgid "Delivering to %{place}, then returning"

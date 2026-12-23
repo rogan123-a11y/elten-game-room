@@ -925,6 +925,11 @@ the empty aircraft explores and then waits at home. Sieges wait for the same
 deadline as other advanced offensives, and a scout with no way home gives up
 its place for 60 game seconds.
 
+Two stalemates remain. On JS11 marches still pass the neutral camp while a
+rival lives; within 30,000 ticks 4 of 16 measured normal matches ended. On QC3
+about one normal match in six stalls once the gold is gone, with soldiers left
+in fortifications.
+
 ### Economy and workers
 
 Commanders recruit workers against observed reachable jobs, shortages,
