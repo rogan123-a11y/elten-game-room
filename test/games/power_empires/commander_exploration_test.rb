@@ -42,4 +42,26 @@ end
   sieges=orders.select { |row| row[1]==:siege }.map(&:first)
   assert(sieges.empty? || sieges.min>=deadline,"#{level}: #{sieges.first}")
 end
+# From strategy 14 a carrier gets no order until its last wave is ashore.
+# Strategy 13 repeats the landing order on every pass.
+{13=>false,15=>true}.each do |strategy,waits|
+  types=%i[plain ocean ocean plain plain]
+  world=World.new(map:Terrain.new(5,1,types:types,passages:[[3,4]],sector_width:40),starts:[0,4],deposits:{},gold:0,wood:0,
+    workers:1,seed:4,objective:->(*) {nil})
+  boat=world.send(:lent_unit,0,:boat,1)
+  8.times { world.send(:lent_unit,0,:infantry,0) }
+  bot,orders=recorded(world,difficulty: :hard,strategy:strategy)
+  repeated=0; waves=0
+  4000.times do
+    landing=boat.order&.first==:unload
+    before=orders.size
+    bot.update
+    repeated+=orders.drop(before).count { |row| row[1]==:unload } if landing
+    aboard=world.roster(0).count { |row| row[5]&.first==:aboard }
+    world.step
+    waves+=1 if landing && world.roster(0).count { |row| row[5]&.first==:aboard }<aboard
+  end
+  assert(waves>=2,'The fixture never landed in waves')
+  assert_equal(waits,repeated.zero?,"strategy #{strategy}: #{repeated}")
+end
 puts 'Commander exploration: an empty aircraft finds another island, soldiers board with a destination, sieges wait for their deadline.'
