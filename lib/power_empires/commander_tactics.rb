@@ -30,7 +30,7 @@ module GameRoomPowerEmpires
       end
       candidates=turn.units.select do |u|
         field_unit?(u) && World::TROOPS[u[1]] && !%i[catapult priest mage necromancer boat air_transport destroyer battleship submarine].include?(u[1]) &&
-          (u[5].nil? || u[5]&.first==:scout) && !@scouts.key?(u[0]) && !(@stronghold && (u[1]==:gunship || storming?(u))) &&
+          (u[5].nil? || u[5]&.first==:scout) && !@scouts.key?(u[0]) && @scout_rest&.[](u[0]).to_i<=turn.tick && !(@stronghold && (u[1]==:gunship || storming?(u))) &&
           (!World::WORKERS.include?(u[1]) || turn.workers.size>1) &&
           (!reserve_flight || World::TROOPS[u[1]].last!=:air) &&
           @operations.values.none? { |op| %i[attack retreat].include?(op[:state]) && op[:ids].include?(u[0]) }
@@ -84,6 +84,11 @@ module GameRoomPowerEmpires
         next if %i[ok busy].include?(@seat.order(:scout,[id],leg))
         @scout_cooldown[goal]=turn.tick+240 unless goal==turn.home
         @scouts[id]=nil
+        # Even the way home is closed. Give the place to another scout.
+        if @strategy>=15 && goal==turn.home
+          (@scout_rest||={})[id]=turn.tick+240
+          @scouts.delete(id)
+        end
       end
     end
 
@@ -240,7 +245,7 @@ module GameRoomPowerEmpires
         @operations.clear
         return storm_stronghold(turn,army)
       end
-      army=lay_sieges(turn,army) if @strategy>=13
+      army=lay_sieges(turn,army) if @strategy>=13 && !(@strategy>=15 && advanced_opening?(turn.tick))
       army=opening_expedition(turn,army)
       # Defend settlements as usual, but keep the summoning force off
       # expeditions when flyers are blocking access to supplies.
